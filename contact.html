@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact</title>
+<link rel="stylesheet" href="style.css">
+<style>
+ .container{
+    width:90%;
+    max-width:1200px;
+    margin:60px auto;
+}
+
+.contact-wrapper{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contact-info{
+    background:#fff;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.contact-info h2{
+    color:#072954;
+    margin-bottom:20px;
+}
+
+.info-box{
+    margin-bottom:25px;
+}
+
+.info-box h3{
+    color:#0f1b3d;
+    margin-bottom:8px;
+}
+
+.info-box p{
+    color:#666;
+    line-height:1.8;
+}
+
+.contact-form{
+    background:#fff;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.contact-form h2{
+    color:#072954;
+    margin-bottom:20px;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #d6d6d6;
+    border-radius:8px;
+    font-size:15px;
+    outline:none;
+}
+
+.input-group input:focus,
+.input-group textarea:focus{
+    border-color:#1b4bff;
+}
+
+textarea{
+    resize:none;
+    height:150px;
+}
+
+button{
+    background:#072954;
+    color:#fff;
+    border:none;
+    padding:14px 30px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#163fd8;
+}
+
+.map{
+    margin-top:60px;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+iframe{
+    width:100%;
+    height:450px;
+    border:none;
+}
+
+@media (max-width: 900px) {
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .nav-row {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        padding: 14px 16px;
+    }
+
+    .main-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 92%;
+        margin: 40px auto;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 22px;
+    }
+
+    iframe {
+        height: 320px;
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="nav-row">
+    <div class="logo"><img src="images/logo.png" alt="TKN Sport"></div>
+    <nav class="main-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>    
+    </nav>
+    <div class="nav-icons">
+      <a href="login.html" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+
+<div class="container">
+
+<div class="contact-wrapper">
+
+<div class="contact-info">
+
+<h2>Contact Information</h2>
+
+<div class="info-box">
+<h3>Address</h3>
+<p>123 Sports Street<br>Phnom Penh, Cambodia</p>
+</div>
+
+<div class="info-box">
+<h3>Phone</h3>
+<p>+855 70 90 46 51</p>
+</div>
+
+<div class="info-box">
+<h3>Email</h3>
+<p>support@tknsport.com</p>
+</div>
+
+<div class="info-box">
+<h3>Business Hours</h3>
+<p>
+Monday - Friday: 8:00 AM - 6:00 PM<br>
+Saturday: 8:00 AM - 4:00 PM<br>
+Sunday: Closed
+</p>
+</div>
+
+</div>
+
+<div class="contact-form">
+
+<h2>Send Us a Message</h2>
+
+<form onsubmit="sendMessage(event)">
+
+<div class="input-group">
+<input type="text" id="name" placeholder="Full Name" required>
+</div>
+
+<div class="input-group">
+<input type="email" id="email" placeholder="Email Address" required>
+</div>
+
+<div class="input-group">
+<input type="text" id="subject" placeholder="Subject" required>
+</div>
+
+<div class="input-group">
+<textarea id="message" placeholder="Write your message..." required></textarea>
+</div>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</div>
+
+</div>
+
+<div class="map">
+
+<iframe
+src="https://www.google.com/maps?q=Phnom+Penh+Cambodia&output=embed"
+loading="lazy">
+</iframe>
+
+</div>
+
+</div>
+
+
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <div class="logo"><img src="images/logo.png" alt="TKN Sport"></div>
+                <p>Your ultimate destination for premium sporty gear and athletic apparel.</p>
+                <div class="socials">
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.7c0-.9.3-1.6 1.6-1.6h1.7V3.2C16.5 3.1 15.5 3 14.4 3c-2.4 0-4 1.5-4 4.2v2.6H7.7V13h2.7v8h3.1z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 5.9c-.7.3-1.5.6-2.3.7.8-.5 1.4-1.3 1.7-2.3-.8.5-1.7.8-2.6 1a4.1 4.1 0 0 0-7 3.7A11.6 11.6 0 0 1 3.4 4.6a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5v.1c0 2 1.4 3.6 3.3 4a4.1 4.1 0 0 1-1.9.1 4.1 4.1 0 0 0 3.8 2.8A8.2 8.2 0 0 1 2 18.4a11.6 11.6 0 0 0 6.3 1.8c7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.1z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                    </a>
+                    <a href="#" aria-label="Youtube">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3.4-.4-5a2.8 2.8 0 0 0-2-2C17.9 4.5 12 4.5 12 4.5s-5.9 0-7.6.5a2.8 2.8 0 0 0-2 2C2 8.6 2 12 2 12s0 3.4.4 5a2.8 2.8 0 0 0 2 2c1.7.5 7.6.5 7.6.5s5.9 0 7.6-.5a2.8 2.8 0 0 0 2-2c.4-1.6.4-5 .4-5zM10 15.5v-7l6 3.5z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Pinterest">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c0-.8 0-1.8.2-2.6l1.4-6s-.4-.7-.4-1.8c0-1.7 1-2.9 2.2-2.9 1 0 1.5.8 1.5 1.7 0 1-.7 2.6-1 4a1.8 1.8 0 0 0 1.8 2.2c2.1 0 3.7-2.2 3.7-5.5 0-2.9-2.1-4.9-5-4.9-3.4 0-5.4 2.5-5.4 5.2 0 1 .4 2.1.9 2.7a.4.4 0 0 1 .1.4l-.3 1.4c-.1.2-.2.3-.4.2-1.5-.7-2.4-2.9-2.4-4.6 0-3.8 2.7-7.2 7.9-7.2 4.1 0 7.4 3 7.4 6.9 0 4.1-2.6 7.4-6.1 7.4-1.2 0-2.3-.6-2.7-1.4l-.7 2.8c-.3 1-1 2.4-1.5 3.1A10 10 0 1 0 12 2z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">All Products</a></li>
+                    <li><a href="#">Men</a></li>
+                    <li><a href="#">Women</a></li>
+                    <li><a href="#">Kids</a></li>
+                    <li><a href="#">Sale</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="#">Shipping &amp; Returns</a></li>
+                    <li><a href="orders.html">Track Order</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Information</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms &amp; Conditions</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>My Account</h4>
+                <ul>
+                    <li><a href="account.html">My Account</a></li>
+                    <li><a href="orders.html">Orders</a></li>
+                    <li><a href="compare.html">Compare</a></li>
+                    <li><a href="login.html">Login / Register</a></li>
+                </ul>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 TKN Sport. All rights reserved.</span>
+        </div>
+    </footer>
+
+<script>
+
+function sendMessage(e){
+
+e.preventDefault();
+
+const name=document.getElementById("name").value;
+const email=document.getElementById("email").value;
+const subject=document.getElementById("subject").value;
+const message=document.getElementById("message").value;
+
+alert(
+"Thank you, "+name+"!\n\n"+
+"Your message has been sent successfully.\n"+
+"We will contact you as soon as possible."
+);
+
+document.querySelector("form").reset();
+
+}
+
+function sendMessage(e){
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("message").value;
+
+    // Telegram Bot
+    const botToken = "8983772714:AAGeW-9pw8NvUdWMJYOHg3hap3RIQH203U4";
+    const chatId = "5912117279";
+
+    const text =
+`📩 New Contact Message
+👤 Name: ${name}
+📧 Email: ${email}
+📌 Subject: ${subject}
+💬 Message:
+${message}`;
+
+    const url =
+`https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(text)}`;
+
+    fetch(url)
+    .then(response => {
+
+        if(response.ok){
+
+            alert("Message sent to telegram successfully!");
+
+            document.querySelector("form").reset();
+
+        }else{
+
+            alert("Failed to send message to telegram.");
+
+        }
+
+    })
+    .catch(error => {
+
+        alert("Connection error.");
+
+        console.log(error);
+
+    });
+
+}
+</script>
+
+
+<script src="js/mobile-menu.js"></script>
+</body>
+</html>

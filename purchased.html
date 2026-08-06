@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purchase</title>
+
+<style>
+:root{
+    --navy:#0f1b3d;
+    --blue:#072954;
+    --blue-dark:#072954;
+    --ink:#1a1f2b;
+    --gray-700:#4b5568;
+    --gray-500:#7c8598;
+    --gray-300:#dde2ea;
+    --gray-100:#f3f5f9;
+    --white:#ffffff;
+    --star:#ffb020;
+    --green:#1aa053;
+    --radius:10px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f5f8ff;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;}
+
+/* ===== Header ===== */
+header{background:var(--blue);color:var(--white);position:sticky;top:0;z-index:60;}
+.nav-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:1200px;margin:0 auto;gap:24px;
+}
+.logo img{height:48px;width:auto;display:block;}
+nav.main-links{display:flex;gap:28px;font-size:14.5px;font-weight:500;}
+nav.main-links a{opacity:.92;padding-bottom:3px;border-bottom:2px solid transparent;color:#fff;text-decoration:none;}
+nav.main-links a:hover{opacity:1;text-decoration:underline;}
+nav.main-links a.active{opacity:1;border-color:var(--white);text-decoration:none;}
+.nav-icons{display:flex;align-items:center;gap:20px;}
+.nav-icons button{
+    background:none;border:none;color:var(--white);
+    display:flex;align-items:center;justify-content:center;
+    width:20px;height:20px;position:relative;opacity:.95;cursor:pointer;
+}
+
+main{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+/* ===== Main footer ===== */
+footer{background:#eef1f9;padding:44px 0 24px;}
+.footer-grid{
+    max-width:1200px;margin:0 auto;
+    display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;
+    gap:24px;padding:0 20px 32px;
+}
+.footer-brand .logo{margin-bottom:12px;}
+.footer-brand .logo img{height:52px;width:auto;display:block;}
+.footer-brand p{font-size:13px;color:var(--gray-500);max-width:220px;margin-bottom:18px;}
+.socials{display:flex;gap:10px;}
+.socials a{
+    width:30px;height:30px;border-radius:50%;
+    border:1.5px solid var(--gray-300);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gray-500);transition:.15s;background:#fff;
+}
+.socials a:hover{background:var(--blue);border-color:var(--blue);color:#fff;}
+.socials svg{width:14px;height:14px;}
+.footer-col h4{font-size:14px;font-weight:700;margin-bottom:16px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink);}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:11px;}
+.footer-col a{font-size:13.3px;color:var(--gray-500);text-decoration:none;}
+.footer-col a:hover{color:var(--blue);text-decoration:underline;}
+.footer-bottom{
+    max-width:1200px;margin:0 auto;padding:20px;
+    border-top:1px solid var(--gray-300);
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--gray-500);
+}
+.payment-icons{display:flex;gap:8px;align-items:center;}
+.payment-icons .chip{
+    width:34px;height:22px;border-radius:4px;
+    background:#fff;border:1px solid var(--gray-300);
+    display:flex;align-items:center;justify-content:center;
+    font-size:8px;font-weight:800;color:var(--gray-500);
+}
+.payment-icons .visa{color:#1a1f71;}
+.payment-icons .mc{background:linear-gradient(90deg,#eb001b 50%, #f79e1b 50%);color:transparent;}
+.payment-icons .amex{color:#016fd0;}
+
+@media(max-width:900px){
+    .footer-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:560px){
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .footer-bottom{flex-direction:column;align-items:flex-start;}
+}
+
+.container{
+    width:95%;
+    max-width:650px;
+    background:#fff;
+    border-radius:15px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.1);
+}
+
+.success-icon{
+    width:100px;
+    height:100px;
+    margin:auto;
+    background:#1aa053;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:55px;
+    margin-bottom:25px;
+}
+
+h1{
+    color:#0f1b3d;
+    margin-bottom:15px;
+}
+
+p{
+    color:#666;
+    font-size:17px;
+    line-height:1.7;
+}
+
+.order-box{
+    margin:30px 0;
+    padding:20px;
+    border:1px solid #dbe3ff;
+    border-radius:10px;
+    background:#f8fbff;
+}
+
+.order-box h3{
+    color:#1b4bff;
+    margin-bottom:10px;
+}
+
+.order-box p{
+    margin:8px 0;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:25px;
+}
+
+.btn{
+    text-decoration:none;
+    padding:14px 28px;
+    border-radius:8px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.primary{
+    background:#072954;
+    color:white;
+}
+
+.primary:hover{
+    background:#072954;
+}
+
+.secondary{
+    background:white;
+    border:2px solid #072954;
+    color:#072954;
+}
+
+.secondary:hover{
+    background:#072954;
+    color:white;
+}
+
+.footer{
+    margin-top:35px;
+    color:#888;
+    font-size:14px;
+}
+
+@media(max-width:600px){
+    .container{
+        padding:30px 20px;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+
+    .btn{
+        width:100%;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<main>
+<div class="container">
+
+<div class="success-icon">
+✓
+</div>
+
+<h1>Purchase Successful!</h1>
+
+<p>
+Thank you for shopping with <strong>TKN Sport</strong>.
+Your order has been received successfully.
+</p>
+
+<div class="order-box">
+
+<h3>Order Information</h3>
+
+<p><strong>Order Number:</strong> <span id="orderNumber"></span></p>
+
+<p><strong>Status:</strong> Confirmed</p>
+
+<p><strong>Payment:</strong> Successful</p>
+
+<p><strong>Estimated Delivery:</strong> 3 - 5 Business Days</p>
+
+</div>
+
+<div class="buttons">
+
+<a href="shop.html" class="btn primary">
+Continue Shopping
+</a>
+
+<a href="index.html" class="btn secondary">
+Homepage
+</a>
+
+</div>
+
+</div>
+</main>
+
+
+<script>
+const order =
+"TKN" +
+Math.floor(Math.random()*900000+100000);
+
+document.getElementById("orderNumber").textContent = order;
+</script>
+
+</body>
+</html>

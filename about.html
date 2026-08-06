@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+      nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:500;
+}
+
+nav a:hover{
+    text-decoration:underline;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:60px auto;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.about-grid img{
+    width:100%;
+    border-radius:15px;
+}
+
+.about-text h2{
+    color:#072954;
+    margin-bottom:20px;
+}
+
+.about-text p{
+    margin-bottom:15px;
+}
+
+.cards{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    text-align:center;
+}
+
+.card h3{
+    color:#072954;
+    margin-bottom:15px;
+}
+
+.stats{
+    background:#072954;
+    color:white;
+    margin-top:70px;
+    padding:60px 20px;
+}
+
+.stats-grid{
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+    text-align:center;
+}
+
+.stats h2{
+    font-size:42px;
+}
+
+.team{
+    margin-top:70px;
+}
+
+.team h2{
+    text-align:center;
+    color:#072954;
+    margin-bottom:40px;
+}
+
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.member{
+    background:white;
+    text-align:center;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.member img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.member h3{
+    margin-top:15px;
+}
+
+.member p{
+    color:#777;
+    margin-bottom:20px;
+}
+
+@media (max-width: 900px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 92%;
+        margin: 40px auto;
+    }
+
+    .cards,
+    .stats-grid,
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card,
+    .member {
+        padding: 20px;
+    }
+
+    .stats {
+        padding: 40px 16px;
+    }
+
+    .stats h2 {
+        font-size: 32px;
+    }
+
+    .member img {
+        height: 220px;
+    }
+}
+</style>
+<body>
+
+    <header>
+  <div class="nav-row">
+    <div class="logo"><img src="images/logo.png" alt="TKN Sport"></div>
+    <nav class="main-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html">Contact</a>    
+    </nav>
+    <div class="nav-icons">
+      <a href="login.html" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+
+<div class="container">
+
+<div class="about-grid">
+
+<img src="images/We are.jpg" alt="About">
+
+<div class="about-text">
+
+<h2>Who We Are</h2>
+
+<p>
+TKN Sport is a modern online sports store offering premium products from
+leading brands such as Nike, Adidas, Puma, Under Armour, and New Balance.
+</p>
+
+<p>
+Whether you enjoy football, basketball, running, cycling, or tennis,
+our mission is to help every athlete perform at their best with
+high-quality equipment and apparel.
+</p>
+
+<p>
+We are committed to excellent customer service, fast delivery,
+secure online shopping, and affordable prices.
+</p>
+
+</div>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Our Mission</h3>
+
+<p>
+To inspire healthy lifestyles by delivering quality sports products
+at competitive prices.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Our Vision</h3>
+
+<p>
+To become Cambodia's leading online sports store trusted by every athlete.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Our Values</h3>
+
+<p>
+Quality, Integrity, Innovation, Customer Satisfaction, and Teamwork.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<section class="stats">
+
+<div class="stats-grid">
+
+<div>
+<h2>25+</h2>
+<p>Sport Categories</p>
+</div>
+
+<div>
+<h2>500+</h2>
+<p>Products</p>
+</div>
+
+<div>
+<h2>10K+</h2>
+<p>Happy Customers</p>
+</div>
+
+<div>
+<h2>5★</h2>
+<p>Customer Rating</p>
+</div>
+
+</div>
+
+</section>
+
+<div class="container team">
+
+<h2>Meet Our Team</h2>
+
+<div class="team-grid">
+
+<div class="member">
+
+<img src="images/Thavin 1.png" alt="Manager">
+
+<h3>Thavin San</h3>
+
+<p>Store Manager</p>
+
+</div>
+
+<div class="member">
+
+<img src="images/Sem Keo.png" alt="Marketing">
+
+<h3>Sem Keo</h3>
+
+<p>Marketing Manager</p>
+
+</div>
+
+<div class="member">
+
+<img src="images/Nak.png" alt="Support">
+
+<h3>Sarik Vattanak</h3>
+
+<p>Customer Support</p>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="logo"><img src="images/logo.png" alt="TKN Sport"></div>
+        <p>Your ultimate destination for premium sporty gear and athletic apparel.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.7c0-.9.3-1.6 1.6-1.6h1.7V3.2C16.5 3.1 15.5 3 14.4 3c-2.4 0-4 1.5-4 4.2v2.6H7.7V13h2.7v8h3.1z"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 5.9c-.7.3-1.5.6-2.3.7.8-.5 1.4-1.3 1.7-2.3-.8.5-1.7.8-2.6 1a4.1 4.1 0 0 0-7 3.7A11.6 11.6 0 0 1 3.4 4.6a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5v.1c0 2 1.4 3.6 3.3 4a4.1 4.1 0 0 1-1.9.1 4.1 4.1 0 0 0 3.8 2.8A8.2 8.2 0 0 1 2 18.4a11.6 11.6 0 0 0 6.3 1.8c7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.1z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="#" aria-label="Youtube">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3.4-.4-5a2.8 2.8 0 0 0-2-2C17.9 4.5 12 4.5 12 4.5s-5.9 0-7.6.5a2.8 2.8 0 0 0-2 2C2 8.6 2 12 2 12s0 3.4.4 5a2.8 2.8 0 0 0 2 2c1.7.5 7.6.5 7.6.5s5.9 0 7.6-.5a2.8 2.8 0 0 0 2-2c.4-1.6.4-5 .4-5zM10 15.5v-7l6 3.5z"/></svg>
+          </a>
+          <a href="#" aria-label="Pinterest">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c0-.8 0-1.8.2-2.6l1.4-6s-.4-.7-.4-1.8c0-1.7 1-2.9 2.2-2.9 1 0 1.5.8 1.5 1.7 0 1-.7 2.6-1 4a1.8 1.8 0 0 0 1.8 2.2c2.1 0 3.7-2.2 3.7-5.5 0-2.9-2.1-4.9-5-4.9-3.4 0-5.4 2.5-5.4 5.2 0 1 .4 2.1.9 2.7a.4.4 0 0 1 .1.4l-.3 1.4c-.1.2-.2.3-.4.2-1.5-.7-2.4-2.9-2.4-4.6 0-3.8 2.7-7.2 7.9-7.2 4.1 0 7.4 3 7.4 6.9 0 4.1-2.6 7.4-6.1 7.4-1.2 0-2.3-.6-2.7-1.4l-.7 2.8c-.3 1-1 2.4-1.5 3.1A10 10 0 1 0 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">All Products</a></li>
+          <li><a href="#">Men</a></li>
+          <li><a href="#">Women</a></li>
+          <li><a href="#">Kids</a></li>
+          <li><a href="#">Sale</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="#">Shipping &amp; Returns</a></li>
+          <li><a href="orders.html">Track Order</a></li>
+          <li><a href="#">Size Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>My Account</h4>
+        <ul>
+          <li><a href="account.html">My Account</a></li>
+          <li><a href="orders.html">Orders</a></li>
+          <li><a href="compare.html">Compare</a></li>
+          <li><a href="login.html">Login / Register</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 TKN Sport. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/mobile-menu.js"></script>
+</body>
+</html>

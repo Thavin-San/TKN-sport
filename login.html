@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | TKN Sport</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f5f8ff;
+    min-height:100vh;
+}
+
+
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#ffd43b;
+}
+
+header{
+    background:#072954;
+    color:white;
+    position:sticky;
+    top:0;
+    z-index:60;
+}
+
+.nav-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 24px;
+    max-width:1200px;
+    margin:0 auto;
+    gap:24px;
+    flex-wrap:wrap;
+}
+
+.main-links{
+    display:flex;
+    align-items:center;
+    gap:24px;
+    flex-wrap:wrap;
+}
+
+.main-links a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:.3s;
+    padding-bottom:3px;
+    border-bottom:2px solid transparent;
+}
+
+.main-links a:hover,
+.main-links a.active,
+.main-links a[aria-current="page"]{
+    color:#ffe066;
+    border-color:#ffe066;
+}
+
+
+
+
+/* Login Container */
+
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:60px 20px;
+}
+
+.login-box{
+    width:400px;
+    background:white;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.login-box h2{
+    text-align:center;
+    color:#072954;
+    margin-bottom:10px;
+}
+
+.login-box p{
+    text-align:center;
+    color:#666;
+    margin-bottom:30px;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#333;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.input-group input:focus{
+    border-color:#2f80ed;
+    outline:none;
+}
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+    font-size:14px;
+}
+
+.options a{
+    text-decoration:none;
+    color:#072954;
+}
+
+.btn{
+    width:100%;
+    padding:13px;
+    background:#072954;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#1565c0;
+}
+
+.signup{
+    margin-top:20px;
+    text-align:center;
+}
+
+.signup a{
+    color:#2f80ed;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+
+
+@media (max-width: 900px) {
+    .nav-row {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        padding: 14px 16px;
+    }
+
+    .main-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .container {
+        padding: 40px 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 24px 12px;
+    }
+
+    .login-box {
+        width: 100%;
+        padding: 22px 16px;
+    }
+
+    .options {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .btn {
+        padding: 12px;
+    }
+
+    .back-home {
+        margin-bottom: 12px;
+        margin-left: 15px;
+        font-size: 0.95rem;
+
+    }
+}
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f5f8ff;
+    min-height:100vh;
+}
+.back-home{
+    display:inline-block;
+    margin-bottom:16px;
+    color:#072954;
+    font-weight:600;
+    text-decoration:none;
+    margin-left: 100px;
+}
+
+.back-home:hover{
+    color:#1565c0;
+    text-decoration:underline;
+}
+
+</style>
+
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="login-box">
+
+<h2>Welcome Back</h2>
+
+<p>Login to your TKN Sport account</p>
+
+<form id="loginForm">
+
+<div class="input-group">
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter your password" required>
+</div>
+
+<div class="options">
+<label>
+<input type="checkbox">
+ Remember Me
+</label>
+
+<a href="#">Forgot Password?</a>
+
+</div>
+
+<button class="btn" type="submit">
+Login
+</button>
+
+</form>
+
+<div class="signup">
+Don't have an account?
+<a href="register.html">Create Account</a>
+</div>
+
+</div>
+
+</div>
+
+
+<a href="index.html" class="back-home">← Back to Home</a>
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
+
+if(email==="" || password===""){
+    alert("Please enter your email and password.");
+    return;
+}
+
+alert("Login Successful!");
+
+window.location.href="index.html";
+
+});
+
+</script>
+
+<script src="js/mobile-menu.js"></script>
+</body>
+</html>

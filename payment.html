@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+main{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+/* ===== Main footer ===== */
+footer{background:#eef1f9;padding:44px 0 24px;}
+.footer-grid{
+    max-width:1200px;margin:0 auto;
+    display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;
+    gap:24px;padding:0 20px 32px;
+}
+.footer-brand .logo{margin-bottom:12px;}
+.footer-brand .logo img{height:52px;width:auto;display:block;}
+.footer-brand p{font-size:13px;color:var(--gray-500);max-width:220px;margin-bottom:18px;}
+.socials{display:flex;gap:10px;}
+.socials a{
+    width:30px;height:30px;border-radius:50%;
+    border:1.5px solid var(--gray-300);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gray-500);transition:.15s;background:#fff;
+}
+.socials a:hover{background:var(--blue);border-color:var(--blue);color:#fff;}
+.socials svg{width:14px;height:14px;}
+.footer-col h4{font-size:14px;font-weight:700;margin-bottom:16px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink);}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:11px;}
+.footer-col a{font-size:13.3px;color:var(--gray-500);text-decoration:none;}
+.footer-col a:hover{color:var(--blue);text-decoration:underline;}
+.footer-bottom{
+    max-width:1200px;margin:0 auto;padding:20px;
+    border-top:1px solid var(--gray-300);
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--gray-500);
+}
+.payment-icons{display:flex;gap:8px;align-items:center;}
+.payment-icons .chip{
+    width:34px;height:22px;border-radius:4px;
+    background:#fff;border:1px solid var(--gray-300);
+    display:flex;align-items:center;justify-content:center;
+    font-size:8px;font-weight:800;color:var(--gray-500);
+}
+.payment-icons .visa{color:#1a1f71;}
+.payment-icons .mc{background:linear-gradient(90deg,#eb001b 50%, #f79e1b 50%);color:transparent;}
+.payment-icons .amex{color:#016fd0;}
+
+@media(max-width:900px){
+    .footer-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:560px){
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .footer-bottom{flex-direction:column;align-items:flex-start;}
+}
+
+.payment-box{
+    width:95%;
+    max-width:500px;
+    background:#fff;
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.1);
+}
+
+.logo{
+    color:#072954;
+    font-size:30px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+h1{
+    color:#0f1b3d;
+    margin-bottom:15px;
+}
+
+p{
+    color:#666;
+    font-size:16px;
+    line-height:1.6;
+}
+
+.qr-box{
+    margin:25px auto;
+    padding:15px;
+    width:230px;
+    border:2px solid #dbe3ff;
+    border-radius:12px;
+    background:#f8fbff;
+}
+
+.qr-box img{
+    width:200px;
+    height:200px;
+}
+
+.info{
+    background:#f8fbff;
+    border:1px solid #dbe3ff;
+    padding:20px;
+    border-radius:10px;
+}
+
+.info h3{
+    color:#072954;
+    margin-bottom:10px;
+}
+
+.info p{
+    margin:8px 0;
+}
+
+.btn{
+    margin-top:25px;
+    padding:14px 35px;
+    background:#072954;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#163fd8;
+}
+
+.note{
+    margin-top:20px;
+    color:#888;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<main>
+<div class="payment-box">
+
+<div class="logo">
+TKN Sport
+</div>
+
+<h1>Payment</h1>
+
+<p>Please scan the QR Code below to complete your payment.</p>
+
+<div class="qr-box">
+<img src="images/QR.png" alt="QR Code">
+</div>
+
+<div class="info">
+
+<h3>Payment Information</h3>
+
+<p><strong>Account:</strong> TKN Sport</p>
+
+<p><strong>Bank:</strong> ABA Bank</p>
+
+<p><strong>Product:</strong> <span id="productName"></span></p>
+
+<p><strong>Amount:</strong> $<span id="amount"></span></p>
+
+<p><strong>Status:</strong> Waiting for Payment</p>
+
+</div>
+
+<button class="btn" onclick="confirmPayment()">
+Confirm Payment
+</button>
+
+<div class="note">
+After payment confirmation, your order will be processed.
+</div>
+
+</div>
+</main>
+
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 TKN Sport. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+
+
+const product = JSON.parse(localStorage.getItem("selectedProduct"));
+
+if(product){
+
+    document.getElementById("productName").textContent = product.name;
+
+    document.getElementById("amount").textContent = product.price.toFixed(2);
+
+}else{
+
+    alert("No product selected.");
+
+    window.location.href="shop.html";
+
+}
+
+
+
+
+function confirmPayment(){
+
+    const confirmPay = confirm("Have you completed the QR payment?");
+
+    if(!confirmPay) return;
+
+    // Telegram Bot
+    const botToken = "8983772714:AAGeW-9pw8NvUdWMJYOHg3hap3RIQH203U4";
+
+    const chatId = "5912117279";
+
+    const message =
+`🛒 TKN Sport Payment Confirmation
+-------------------------------------
+📦 Product: ${product.name}
+💰 Amount: $${product.price.toFixed(2)}
+🏦 Bank: ABA Bank
+📌 Status: Waiting for Verification`;
+
+    const telegramURL =
+`https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}`;
+
+    fetch(telegramURL)
+
+    .then(response=>{
+
+        if(response.ok){
+
+            alert("Payment submitted successfully!\nYour order is being verified.");
+
+            localStorage.removeItem("selectedProduct");
+
+            window.location.href="purchased.html";
+
+        }else{
+
+            alert("Telegram notification failed.");
+
+        }
+
+    })
+
+    .catch(()=>{
+
+        alert("Connection error.");
+
+    });
+
+}
+
+</script>
+
+<script src="js/mobile-menu.js"></script>
+</body>
+</html>

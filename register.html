@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Register</title>
+<style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f5f8ff;
+    min-height:100vh;
+}
+
+/* Header */
+
+header{
+    background:#072954;
+    color:white;
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#ffd43b;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#ffe066;
+}
+
+
+/* Register Form */
+
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px 20px;
+}
+
+.register-box{
+    width:450px;
+    background:white;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.register-box h2{
+    text-align:center;
+    color:#072954;
+    margin-bottom:10px;
+}
+
+.register-box p{
+    text-align:center;
+    color:#666;
+    margin-bottom:25px;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#333;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+}
+
+.input-group input:focus{
+    outline:none;
+    border-color:#072954;
+}
+
+.btn{
+    width:100%;
+    padding:13px;
+    background:#072954;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#072954;
+}
+
+.login-link{
+    margin-top:20px;
+    text-align:center;
+}
+
+.login-link a{
+    color:#072954;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.back-home{
+    display:inline-block;
+    margin-bottom:100px;
+    color:#072954;
+    font-weight:600;
+    text-decoration:none;
+    margin-left: 100px;
+}
+
+.back-home:hover{
+    color:#1565c0;
+    text-decoration:underline;
+}
+
+/* Footer */
+
+footer{
+    background:#072954;
+    color:white;
+    text-align:center;
+    padding:18px;
+    margin-top:40px;
+}
+
+@media (max-width: 900px) {
+    .nav-row {
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        padding: 14px 16px;
+    }
+
+    .main-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .container {
+        padding: 40px 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 24px 12px;
+    }
+
+    .register-box {
+        width: 100%;
+        padding: 22px 16px;
+    }
+
+    footer {
+        padding: 16px;
+        margin-top: 24px;
+    }
+
+    .back-home {
+        margin-bottom: 20px;
+        margin-left: 15px;
+        font-size: 0.95rem;
+        align-items: left;
+
+    }
+}
+</style>
+
+</head>
+<body>
+<div class="container">
+
+<div class="register-box">
+
+
+<h2>Create Account</h2>
+
+<p>Join TKN Sport today!</p>
+
+<form id="registerForm">
+
+<div class="input-group">
+<label>Full Name</label>
+<input type="text" id="fullname" placeholder="Enter your full name" required>
+</div>
+
+<div class="input-group">
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+</div>
+
+<div class="input-group">
+<label>Phone Number</label>
+<input type="tel" id="phone" placeholder="Enter your phone number" required>
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password" id="password" placeholder="Create a password" required>
+</div>
+
+<div class="input-group">
+<label>Confirm Password</label>
+<input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+</div>
+
+<button type="submit" class="btn">
+Create Account
+</button>
+
+</form>
+
+<div class="login-link">
+Already have an account?
+<a href="login.html">Login</a>
+
+
+</div>
+
+</div>
+
+</div>
+<a href="index.html" class="back-home">← Back to Home</a>
+
+
+
+
+<script>
+
+document.getElementById("registerForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const password=document.getElementById("password").value;
+const confirm=document.getElementById("confirmPassword").value;
+
+if(password!==confirm){
+    alert("Passwords do not match.");
+    return;
+}
+
+alert("Account created successfully!");
+
+window.location.href="login.html";
+
+});
+
+</script>
+
+<script src="js/mobile-menu.js"></script>
+</body>
+</html>
